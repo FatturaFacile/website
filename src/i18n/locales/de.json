@@ -18,7 +18,8 @@
       "about": "Über Uns",
       "story": "Unsere Geschichte",
       "team": "Team & Mitwirkende",
-      "privacy": "Datenschutz & Rechtliches"
+      "privacy": "Datenschutz & Rechtliches",
+      "developers": "Entwickler"
     },
     "actions": {
       "downloadDesktop": "Windows-App (in Entwicklung)",
@@ -1391,6 +1392,158 @@
       "telegramTitle": "Der Telegram-Gruppe beitreten",
       "githubBtn": "Organisation auf GitHub",
       "hint": "Eine Person aus dem Team antwortet Ihnen."
+    }
+  },
+  "developers": {
+    "seo": {
+      "title": "Für Entwickler: MCP, Webhooks und API | FatturaFacile",
+      "description": "Verbinden Sie einen KI-Assistenten über den MCP-Server, empfangen Sie signierte Ereignisse per Webhook und nutzen Sie die REST-API mit eingeschränkten Schlüsseln. Beispiele in PHP und TypeScript.",
+      "keywords": "fatturafacile api, mcp server, webhooks, openapi, api schlüssel, php, typescript"
+    },
+    "eyebrow": "Für Entwickler",
+    "heading": "MCP, Webhooks und API von FatturaFacile",
+    "lead": "Verbinden Sie einen KI-Assistenten mit Ihren Daten, empfangen Sie Ereignisse in Echtzeit und automatisieren Sie Rechnungen mit der REST-API.",
+    "endpoints": {
+      "title": "Adressen",
+      "dashboard": "Web-Oberfläche",
+      "api": "API, Webhooks und MCP"
+    },
+    "mcp": {
+      "title": "MCP-Server für KI-Assistenten",
+      "intro": "Der MCP-Server spricht JSON-RPC 2.0 über HTTP unter /api/mcp. Claude Desktop, Claude Code, Cursor oder Ihr eigener Agent lesen die Firmendaten und bereiten Entwürfe vor, nie bereits ausgestellte Dokumente.",
+      "stepsTitle": "So verbinden Sie ihn",
+      "steps": [
+        "Öffnen Sie in FatturaFacile Einstellungen, dann MCP-Verbindungen.",
+        "Legen Sie eine Verbindung an: Wählen Sie den Client, die Rechte (Lesen oder Schreiben) und die erlaubten Werkzeuge.",
+        "Kopieren Sie den Token, der mit mcp_ beginnt, sofort: Er wird nie wieder angezeigt.",
+        "Fügen Sie die fertige Konfiguration neben dem Token in Ihren Client ein.",
+        "Fragen Sie den Assistenten, zum Beispiel: «Welche Rechnungen sind diesen Monat überfällig?»."
+      ],
+      "toolsTitle": "Verfügbare Werkzeuge",
+      "tools": [
+        {
+          "name": "search_invoices",
+          "description": "Sucht Rechnungen, Proforma und Gutschriften nach Status, Zeitraum, Kunde und Betrag."
+        },
+        {
+          "name": "get_invoice_details",
+          "description": "Zeigt eine Rechnung mit Positionen und Summen."
+        },
+        {
+          "name": "create_draft_invoice",
+          "description": "Erstellt einen Rechnungsentwurf: nicht nummeriert und nicht an SDI gesendet, eine Person prüft ihn."
+        },
+        {
+          "name": "create_proforma",
+          "description": "Erstellt eine Proforma ohne steuerlichen Wert."
+        },
+        {
+          "name": "list_upcoming_f24_deadlines",
+          "description": "Listet die noch nicht bezahlten F24-Vollmachten mit Datum und Betrag."
+        },
+        {
+          "name": "get_cashflow_summary",
+          "description": "Vergleicht offene Forderungen und Verbindlichkeiten pro Währung, überfällig und noch nicht fällig."
+        },
+        {
+          "name": "search_clients_suppliers",
+          "description": "Sucht Kunden und Lieferanten."
+        }
+      ],
+      "safetyTitle": "Sicherheit",
+      "safety": "Jede Verbindung hat ihren eigenen Token, kann jederzeit widerrufen oder erneuert werden, und jeder Aufruf bleibt im Protokoll. Schreibwerkzeuge bleiben aus, bis Sie sie aktivieren."
+    },
+    "webhooks": {
+      "title": "Signierte Webhooks",
+      "intro": "FatturaFacile benachrichtigt Ihr System mit einer POST-Anfrage, sobald etwas geschieht. Tragen Sie die Adresse unter Einstellungen, Webhooks ein, wählen Sie die Ereignisse und bewahren Sie das Geheimnis auf, das mit whsec_ beginnt.",
+      "eventsTitle": "Häufigste Ereignisse",
+      "events": [
+        {
+          "name": "invoicing.invoice.posted",
+          "description": "Eine Rechnung wurde ausgestellt."
+        },
+        {
+          "name": "invoicing.invoice.paid",
+          "description": "Eine Rechnung ist bezahlt."
+        },
+        {
+          "name": "sales.quote.accepted",
+          "description": "Eine Offerte wurde angenommen."
+        },
+        {
+          "name": "treasury.collection.received",
+          "description": "Ein Zahlungseingang wurde erfasst."
+        },
+        {
+          "name": "crm.contact.created",
+          "description": "Ein neuer Kontakt wurde angelegt."
+        }
+      ],
+      "headersTitle": "Header jeder Zustellung",
+      "headers": [
+        {
+          "name": "X-FF-Webhook-Signature",
+          "description": "Signatur mit Zeitstempel: t=<timestamp>,v1=<hex>. Sie ist der HMAC-SHA256 von «timestamp.body» mit dem Geheimnis."
+        },
+        {
+          "name": "X-Webhook-Signature",
+          "description": "Einfache Signatur: sha256=<hex>, der HMAC-SHA256 des Bodys allein. Sie schützt nicht vor wiederholten Anfragen."
+        },
+        {
+          "name": "X-Webhook-Timestamp",
+          "description": "Sendezeit in Unix-Sekunden, dieselbe wie das Feld t."
+        },
+        {
+          "name": "X-Webhook-Event",
+          "description": "Name des Ereignisses."
+        },
+        {
+          "name": "X-FF-Webhook-Id",
+          "description": "Zustellungskennung: Sie bleibt bei Wiederholungen gleich, damit Sie ein Ereignis nicht zweimal verarbeiten."
+        }
+      ],
+      "verifyTitle": "Signatur prüfen",
+      "verifyText": "Lesen Sie den Roh-Body vor dem Dekodieren des JSON, berechnen Sie die Signatur, vergleichen Sie sie zeitkonstant und weisen Sie Anfragen ab, die älter als 5 Minuten sind.",
+      "retryTitle": "Wiederholungen und Sperrung",
+      "retryText": "Eine Zustellung gilt mit einer 2xx-Antwort innerhalb von 10 Sekunden als erfolgreich. Sonst wird bis zu 8-mal mit wachsenden Wartezeiten wiederholt. Nach 20 aufeinanderfolgenden Fehlschlägen wird die Adresse deaktiviert und die Administratoren werden benachrichtigt."
+    },
+    "api": {
+      "title": "REST-API und Schlüssel",
+      "intro": "Die öffentliche API liegt unter /api/v1/public. Verwenden Sie einen Schlüssel, der mit ffk_ beginnt, als Bearer-Token oder im Header X-Api-Key. Der Schlüssel bestimmt das Unternehmen: mehr ist nicht nötig.",
+      "scopesTitle": "Rechte des Schlüssels",
+      "scopes": [
+        {
+          "name": "invoices:read",
+          "description": "Liest die Liste und das Detail der Rechnungen."
+        },
+        {
+          "name": "invoices:write",
+          "description": "Erstellt Rechnungen."
+        },
+        {
+          "name": "clients:read",
+          "description": "Liest Kunden."
+        },
+        {
+          "name": "f24:read",
+          "description": "Liest F24-Fristen."
+        },
+        {
+          "name": "templates:read",
+          "description": "Liest Nachrichtenvorlagen."
+        }
+      ],
+      "rateTitle": "Anfragelimits",
+      "rateText": "Bis zu 120 Anfragen pro Minute und Schlüssel und 600 pro Unternehmen. Die Header X-RateLimit-Limit und X-RateLimit-Remaining zeigen, wie viele übrig sind; darüber antwortet die API mit 429 und Retry-After.",
+      "openapiTitle": "OpenAPI-Spezifikation",
+      "openapiText": "Die OpenAPI-3.1-Spezifikation lässt sich unter /api/v1/openapi.json und /api/v1/openapi.yaml herunterladen. Importieren Sie sie in Postman, Insomnia oder einen Client-Generator. In der App gibt es auch ein Entwicklerportal zum direkten Ausprobieren."
+    },
+    "examples": {
+      "title": "Beispiele",
+      "phpWebhook": "PHP: Webhook prüfen",
+      "tsWebhook": "TypeScript: Webhook prüfen",
+      "phpApi": "PHP: Rechnungen auflisten",
+      "tsApi": "TypeScript: Rechnung erstellen"
     }
   }
 }
