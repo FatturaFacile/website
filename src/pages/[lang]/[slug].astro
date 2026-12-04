@@ -17,6 +17,7 @@ import ScuoleESocialePage from '../scuole-e-sociale.astro';
 import CommunityPage from '../community.astro';
 import CommunityRichiestePage from '../community-richieste.astro';
 import FaqPage from '../faq.astro';
+import SviluppatoriPage from '../sviluppatori.astro';
 
 const pages: Record<RouteKey, typeof FaqPage> = {
   funzionalita: FunzionalitaPage,
@@ -33,6 +34,7 @@ const pages: Record<RouteKey, typeof FaqPage> = {
   community: CommunityPage,
   'community-richieste': CommunityRichiestePage,
   faq: FaqPage,
+  sviluppatori: SviluppatoriPage,
 };
 
 export function getStaticPaths() {

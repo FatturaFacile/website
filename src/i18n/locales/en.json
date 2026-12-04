@@ -18,7 +18,8 @@
       "about": "About Us",
       "story": "Our Story",
       "team": "Team & Contributors",
-      "privacy": "Privacy & Compliance"
+      "privacy": "Privacy & Compliance",
+      "developers": "Developers"
     },
     "actions": {
       "downloadDesktop": "Windows app (in development)",
@@ -1391,6 +1392,153 @@
       "telegramTitle": "Join the Telegram group",
       "githubBtn": "Organisation on GitHub",
       "hint": "A person from the team will reply."
+    }
+  },
+  "developers": {
+    "seo": {
+      "title": "For developers: MCP, webhooks and API | FatturaFacile",
+      "description": "Connect an AI assistant through the MCP server, receive signed events with webhooks and use the REST API with scoped keys. Examples in PHP and TypeScript.",
+      "keywords": "fatturafacile api, mcp server, webhooks, openapi, api keys, php, typescript"
+    },
+    "eyebrow": "For developers",
+    "heading": "FatturaFacile MCP, webhooks and API",
+    "lead": "Connect an AI assistant to your data, receive events in real time and automate invoices with the REST API.",
+    "mcp": {
+      "title": "MCP server for AI assistants",
+      "intro": "The MCP server speaks JSON-RPC 2.0 over HTTP at /api/mcp. Claude Desktop, Claude Code, Cursor or your own agent read the company data and prepare drafts, never documents already issued.",
+      "stepsTitle": "How to connect it",
+      "steps": [
+        "In FatturaFacile open Settings, then MCP connections.",
+        "Create a connection: pick the client, the permissions (read or write) and the allowed tools.",
+        "Copy the token that starts with mcp_ right away: it is never shown again.",
+        "Paste the ready-made configuration shown next to the token into your client.",
+        "Ask the assistant, for example: “which invoices are overdue this month?”."
+      ],
+      "toolsTitle": "Available tools",
+      "tools": [
+        {
+          "name": "search_invoices",
+          "description": "Search invoices, proformas and credit notes by status, period, client and amount."
+        },
+        {
+          "name": "get_invoice_details",
+          "description": "Show one invoice with its lines and totals."
+        },
+        {
+          "name": "create_draft_invoice",
+          "description": "Create a draft invoice: it is not numbered nor sent to SDI, a person reviews it."
+        },
+        {
+          "name": "create_proforma",
+          "description": "Create a proforma, which has no fiscal value."
+        },
+        {
+          "name": "list_upcoming_f24_deadlines",
+          "description": "List the F24 delegations not yet paid with date and amount."
+        },
+        {
+          "name": "get_cashflow_summary",
+          "description": "Compare open receivables and payables per currency, overdue and not yet due."
+        },
+        {
+          "name": "search_clients_suppliers",
+          "description": "Search clients and suppliers."
+        }
+      ],
+      "safetyTitle": "Security",
+      "safety": "Each connection has its own token, can be revoked or rotated at any time and every call is kept in the log. Write tools stay off until you enable them."
+    },
+    "webhooks": {
+      "title": "Signed webhooks",
+      "intro": "FatturaFacile notifies your system with a POST request whenever something happens. Register the URL under Settings, Webhooks, pick the events and keep the secret that starts with whsec_.",
+      "eventsTitle": "Most used events",
+      "events": [
+        {
+          "name": "invoicing.invoice.posted",
+          "description": "An invoice was issued."
+        },
+        {
+          "name": "invoicing.invoice.paid",
+          "description": "An invoice is paid."
+        },
+        {
+          "name": "sales.quote.accepted",
+          "description": "A quote was accepted."
+        },
+        {
+          "name": "treasury.collection.received",
+          "description": "A collection was recorded."
+        },
+        {
+          "name": "crm.contact.created",
+          "description": "A new contact was created."
+        }
+      ],
+      "headersTitle": "Headers of every delivery",
+      "headers": [
+        {
+          "name": "X-FF-Webhook-Signature",
+          "description": "Timestamped signature: t=<timestamp>,v1=<hex>. It is the HMAC-SHA256 of “timestamp.body” with the secret."
+        },
+        {
+          "name": "X-Webhook-Signature",
+          "description": "Plain signature: sha256=<hex>, the HMAC-SHA256 of the body alone. It does not protect against a replayed request."
+        },
+        {
+          "name": "X-Webhook-Timestamp",
+          "description": "Time of sending in Unix seconds, the same as the t field."
+        },
+        {
+          "name": "X-Webhook-Event",
+          "description": "Name of the event."
+        },
+        {
+          "name": "X-FF-Webhook-Id",
+          "description": "Delivery identifier: it stays the same across retries, use it to avoid processing an event twice."
+        }
+      ],
+      "verifyTitle": "Verify the signature",
+      "verifyText": "Read the raw body before decoding the JSON, compute the signature, compare it in constant time and reject requests older than 5 minutes.",
+      "retryTitle": "Retries and suspension",
+      "retryText": "A delivery succeeds with a 2xx answer within 10 seconds. Otherwise it is retried up to 8 times with growing waits. After 20 consecutive failures the URL is disabled and the administrators are notified."
+    },
+    "api": {
+      "title": "REST API and keys",
+      "intro": "The public API lives under /api/v1/public. Use it with a key that starts with ffk_, sent as a Bearer token or in the X-Api-Key header. The key decides the company: nothing else is needed.",
+      "scopesTitle": "Key permissions",
+      "scopes": [
+        {
+          "name": "invoices:read",
+          "description": "Reads the list and the detail of invoices."
+        },
+        {
+          "name": "invoices:write",
+          "description": "Creates invoices."
+        },
+        {
+          "name": "clients:read",
+          "description": "Reads clients."
+        },
+        {
+          "name": "f24:read",
+          "description": "Reads F24 deadlines."
+        },
+        {
+          "name": "templates:read",
+          "description": "Reads message templates."
+        }
+      ],
+      "rateTitle": "Rate limits",
+      "rateText": "Up to 120 requests a minute per key and 600 per company. The X-RateLimit-Limit and X-RateLimit-Remaining headers tell how many are left; beyond the limit the answer is 429 with Retry-After.",
+      "openapiTitle": "OpenAPI specification",
+      "openapiText": "The OpenAPI 3.1 specification can be downloaded from /api/v1/openapi.json and /api/v1/openapi.yaml. Import it into Postman, Insomnia or a client generator. The app also has a developer portal with live try-out."
+    },
+    "examples": {
+      "title": "Examples",
+      "phpWebhook": "PHP: verify a webhook",
+      "tsWebhook": "TypeScript: verify a webhook",
+      "phpApi": "PHP: list invoices",
+      "tsApi": "TypeScript: create an invoice"
     }
   }
 }

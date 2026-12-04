@@ -21,7 +21,8 @@ const isCommunityActive =
   ['community', 'community-richieste', 'contribuisci', 'scuole-e-sociale', 'sponsor'].includes(
     routeKey,
   );
-const isNetworkActive = routeKey !== undefined && ['supporto-locale', 'faq'].includes(routeKey);
+const isNetworkActive =
+  routeKey !== undefined && ['supporto-locale', 'faq', 'sviluppatori'].includes(routeKey);
 const isAboutActive =
   (routeKey !== undefined && ['storia', 'team'].includes(routeKey)) ||
   currentPath.includes('#storia') ||
@@ -40,6 +41,7 @@ const dropdownSubtitles: Record<
     | 'sponsors'
     | 'localSupport'
     | 'faq'
+    | 'developers'
     | 'story'
     | 'team',
     string
@@ -56,6 +58,7 @@ const dropdownSubtitles: Record<
     sponsors: 'Aiuta a coprire le spese del progetto',
     localSupport: 'Tecnici e fiduciarie vicino a te',
     faq: 'Prezzo, dati, backup, fattura elettronica e QR-Bill',
+    developers: 'Server MCP, webhook firmati e API REST',
     story: 'Come è nato il progetto',
     team: 'Chi ci lavora',
   },
@@ -70,6 +73,7 @@ const dropdownSubtitles: Record<
     sponsors: 'Help cover the costs of the project',
     localSupport: 'Technicians and fiduciaries near you',
     faq: 'Price, data, backups, e-invoicing and QR-bill',
+    developers: 'MCP server, signed webhooks and REST API',
     story: 'How the project began',
     team: 'Who works on it',
   },
@@ -84,6 +88,7 @@ const dropdownSubtitles: Record<
     sponsors: 'Aidez à couvrir les frais du projet',
     localSupport: 'Techniciens et fiduciaires près de chez vous',
     faq: 'Prix, données, sauvegardes, facture électronique et QR-facture',
+    developers: 'Serveur MCP, webhooks signés et API REST',
     story: 'Comment le projet est né',
     team: 'Qui y travaille',
   },
@@ -98,6 +103,7 @@ const dropdownSubtitles: Record<
     sponsors: 'Helfen Sie, die Projektkosten zu decken',
     localSupport: 'Techniker und Treuhänder in Ihrer Nähe',
     faq: 'Preis, Daten, Sicherungen, E-Rechnung und QR-Rechnung',
+    developers: 'MCP-Server, signierte Webhooks und REST-API',
     story: 'Wie das Projekt entstand',
     team: 'Wer daran arbeitet',
   },
@@ -182,6 +188,11 @@ const navGroups: NavGroup[] = [
         subtitle: sub.localSupport,
       },
       { label: t.common.nav.faq, href: getLocalizedPath('/faq/', lang), subtitle: sub.faq },
+      {
+        label: t.common.nav.developers,
+        href: getLocalizedPath('/sviluppatori/', lang),
+        subtitle: sub.developers,
+      },
     ],
   },
   {

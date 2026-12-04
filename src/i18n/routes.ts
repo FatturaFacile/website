@@ -34,6 +34,7 @@ export const ROUTE_SLUGS = {
     de: 'community-anfragen',
   },
   faq: { it: 'faq', en: 'faq', fr: 'faq', de: 'faq' },
+  sviluppatori: { it: 'sviluppatori', en: 'developers', fr: 'developpeurs', de: 'entwickler' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type RouteKey = keyof typeof ROUTE_SLUGS;

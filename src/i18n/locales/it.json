@@ -18,7 +18,8 @@
       "about": "Chi siamo",
       "story": "La nostra storia",
       "team": "Team e contributori",
-      "privacy": "Privacy e normativa"
+      "privacy": "Privacy e normativa",
+      "developers": "Sviluppatori"
     },
     "actions": {
       "downloadDesktop": "App per Windows (in sviluppo)",
@@ -1391,6 +1392,153 @@
       "telegramTitle": "Entra nel gruppo Telegram",
       "githubBtn": "Organizzazione su GitHub",
       "hint": "Ti risponde una persona del team."
+    }
+  },
+  "developers": {
+    "seo": {
+      "title": "Per sviluppatori: MCP, webhook e API | FatturaFacile",
+      "description": "Collega un assistente AI con il server MCP, ricevi eventi firmati con i webhook e usa le API REST con chiavi a permessi limitati. Esempi in PHP e TypeScript.",
+      "keywords": "fatturafacile api, mcp server, webhook, openapi, chiavi api, php, typescript"
+    },
+    "eyebrow": "Per sviluppatori",
+    "heading": "MCP, webhook e API di FatturaFacile",
+    "lead": "Collega un assistente AI ai tuoi dati, ricevi gli eventi in tempo reale e automatizza le fatture con le API REST.",
+    "mcp": {
+      "title": "Server MCP per assistenti AI",
+      "intro": "Il server MCP parla JSON-RPC 2.0 su HTTP all’indirizzo /api/mcp. Claude Desktop, Claude Code, Cursor o un tuo agente leggono i dati dell’azienda e preparano bozze, mai documenti già emessi.",
+      "stepsTitle": "Come collegarlo",
+      "steps": [
+        "In FatturaFacile apri Impostazioni, poi Connessioni MCP.",
+        "Crea una connessione: scegli il client, i permessi (lettura o scrittura) e gli strumenti consentiti.",
+        "Copia subito il token che inizia con mcp_: non verrà più mostrato.",
+        "Incolla nel tuo client la configurazione pronta che vedi accanto al token.",
+        "Chiedi all’assistente, per esempio: «quali fatture sono scadute questo mese?»."
+      ],
+      "toolsTitle": "Strumenti disponibili",
+      "tools": [
+        {
+          "name": "search_invoices",
+          "description": "Cerca fatture, proforma e note di credito per stato, periodo, cliente e importo."
+        },
+        {
+          "name": "get_invoice_details",
+          "description": "Mostra il dettaglio di una fattura con righe e totali."
+        },
+        {
+          "name": "create_draft_invoice",
+          "description": "Crea una fattura in bozza: non è numerata né inviata allo SDI, la rivede una persona."
+        },
+        {
+          "name": "create_proforma",
+          "description": "Crea un proforma, che non ha valore fiscale."
+        },
+        {
+          "name": "list_upcoming_f24_deadlines",
+          "description": "Elenca le deleghe F24 non ancora pagate con data e importo."
+        },
+        {
+          "name": "get_cashflow_summary",
+          "description": "Confronta crediti e debiti aperti per valuta, scaduti e non ancora scaduti."
+        },
+        {
+          "name": "search_clients_suppliers",
+          "description": "Cerca clienti e fornitori."
+        }
+      ],
+      "safetyTitle": "Sicurezza",
+      "safety": "Ogni connessione ha il suo token, si può revocare o ruotare in qualsiasi momento e ogni chiamata resta nel registro. Gli strumenti di scrittura sono disattivati finché non li abiliti."
+    },
+    "webhooks": {
+      "title": "Webhook firmati",
+      "intro": "FatturaFacile avvisa il tuo sistema con una richiesta POST ogni volta che succede qualcosa. Registra l’indirizzo in Impostazioni, Webhook, scegli gli eventi e conserva il segreto che inizia con whsec_.",
+      "eventsTitle": "Eventi più usati",
+      "events": [
+        {
+          "name": "invoicing.invoice.posted",
+          "description": "Una fattura è stata emessa."
+        },
+        {
+          "name": "invoicing.invoice.paid",
+          "description": "Una fattura risulta pagata."
+        },
+        {
+          "name": "sales.quote.accepted",
+          "description": "Un preventivo è stato accettato."
+        },
+        {
+          "name": "treasury.collection.received",
+          "description": "È stato registrato un incasso."
+        },
+        {
+          "name": "crm.contact.created",
+          "description": "È stato creato un nuovo contatto."
+        }
+      ],
+      "headersTitle": "Intestazioni di ogni consegna",
+      "headers": [
+        {
+          "name": "X-FF-Webhook-Signature",
+          "description": "Firma con data: t=<timestamp>,v1=<hex>. È l’HMAC-SHA256 di «timestamp.corpo» con il segreto."
+        },
+        {
+          "name": "X-Webhook-Signature",
+          "description": "Firma semplice: sha256=<hex>, l’HMAC-SHA256 del solo corpo. Non protegge dalla ripetizione di una richiesta."
+        },
+        {
+          "name": "X-Webhook-Timestamp",
+          "description": "Data di invio in secondi Unix, la stessa del campo t."
+        },
+        {
+          "name": "X-Webhook-Event",
+          "description": "Nome dell’evento."
+        },
+        {
+          "name": "X-FF-Webhook-Id",
+          "description": "Identificativo della consegna: resta uguale nei tentativi, usalo per non elaborare due volte lo stesso evento."
+        }
+      ],
+      "verifyTitle": "Verifica la firma",
+      "verifyText": "Leggi il corpo grezzo prima di decodificare il JSON, calcola la firma, confrontala in tempo costante e rifiuta le richieste più vecchie di 5 minuti.",
+      "retryTitle": "Tentativi e sospensione",
+      "retryText": "Una consegna riesce con una risposta 2xx entro 10 secondi. In caso contrario ritenta fino a 8 volte con attese crescenti. Dopo 20 insuccessi consecutivi l’indirizzo viene disattivato e gli amministratori ricevono un avviso."
+    },
+    "api": {
+      "title": "API REST e chiavi",
+      "intro": "Le API pubbliche stanno sotto /api/v1/public. Si usano con una chiave che inizia con ffk_, inviata come Bearer token oppure nell’intestazione X-Api-Key. La chiave decide l’azienda: non serve altro.",
+      "scopesTitle": "Permessi della chiave",
+      "scopes": [
+        {
+          "name": "invoices:read",
+          "description": "Legge l’elenco e il dettaglio delle fatture."
+        },
+        {
+          "name": "invoices:write",
+          "description": "Crea fatture."
+        },
+        {
+          "name": "clients:read",
+          "description": "Legge i clienti."
+        },
+        {
+          "name": "f24:read",
+          "description": "Legge le scadenze F24."
+        },
+        {
+          "name": "templates:read",
+          "description": "Legge i modelli di messaggio."
+        }
+      ],
+      "rateTitle": "Limiti di richieste",
+      "rateText": "Fino a 120 richieste al minuto per chiave e 600 per azienda. Le intestazioni X-RateLimit-Limit e X-RateLimit-Remaining dicono quante ne restano; oltre il limite la risposta è 429 con Retry-After.",
+      "openapiTitle": "Specifica OpenAPI",
+      "openapiText": "La specifica OpenAPI 3.1 è scaricabile da /api/v1/openapi.json e /api/v1/openapi.yaml. Importala in Postman, Insomnia o in un generatore di client. Nell’app trovi anche il portale per sviluppatori con prova diretta."
+    },
+    "examples": {
+      "title": "Esempi",
+      "phpWebhook": "PHP: verifica un webhook",
+      "tsWebhook": "TypeScript: verifica un webhook",
+      "phpApi": "PHP: elenca le fatture",
+      "tsApi": "TypeScript: crea una fattura"
     }
   }
 }
