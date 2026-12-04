@@ -1403,6 +1403,11 @@
     "eyebrow": "For developers",
     "heading": "FatturaFacile MCP, webhooks and API",
     "lead": "Connect an AI assistant to your data, receive events in real time and automate invoices with the REST API.",
+    "endpoints": {
+      "title": "Addresses",
+      "dashboard": "Web dashboard",
+      "api": "API, webhooks and MCP"
+    },
     "mcp": {
       "title": "MCP server for AI assistants",
       "intro": "The MCP server speaks JSON-RPC 2.0 over HTTP at /api/mcp. Claude Desktop, Claude Code, Cursor or your own agent read the company data and prepare drafts, never documents already issued.",

@@ -1403,6 +1403,11 @@
     "eyebrow": "Per sviluppatori",
     "heading": "MCP, webhook e API di FatturaFacile",
     "lead": "Collega un assistente AI ai tuoi dati, ricevi gli eventi in tempo reale e automatizza le fatture con le API REST.",
+    "endpoints": {
+      "title": "Indirizzi",
+      "dashboard": "Pannello web",
+      "api": "API, webhook e MCP"
+    },
     "mcp": {
       "title": "Server MCP per assistenti AI",
       "intro": "Il server MCP parla JSON-RPC 2.0 su HTTP all’indirizzo /api/mcp. Claude Desktop, Claude Code, Cursor o un tuo agente leggono i dati dell’azienda e preparano bozze, mai documenti già emessi.",

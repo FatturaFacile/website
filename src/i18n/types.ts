@@ -493,6 +493,11 @@ export interface DevelopersTranslations {
   eyebrow: string;
   heading: string;
   lead: string;
+  endpoints: {
+    title: string;
+    dashboard: string;
+    api: string;
+  };
   mcp: {
     title: string;
     intro: string;

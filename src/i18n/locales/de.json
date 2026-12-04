@@ -1403,6 +1403,11 @@
     "eyebrow": "Für Entwickler",
     "heading": "MCP, Webhooks und API von FatturaFacile",
     "lead": "Verbinden Sie einen KI-Assistenten mit Ihren Daten, empfangen Sie Ereignisse in Echtzeit und automatisieren Sie Rechnungen mit der REST-API.",
+    "endpoints": {
+      "title": "Adressen",
+      "dashboard": "Web-Oberfläche",
+      "api": "API, Webhooks und MCP"
+    },
     "mcp": {
       "title": "MCP-Server für KI-Assistenten",
       "intro": "Der MCP-Server spricht JSON-RPC 2.0 über HTTP unter /api/mcp. Claude Desktop, Claude Code, Cursor oder Ihr eigener Agent lesen die Firmendaten und bereiten Entwürfe vor, nie bereits ausgestellte Dokumente.",
