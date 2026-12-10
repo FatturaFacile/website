@@ -28,6 +28,7 @@ export interface CommonTranslations {
     networkSupport: string;
     localSupport: string;
     faq: string;
+    developers: string;
     about: string;
     story: string;
     team: string;
@@ -482,6 +483,62 @@ export interface SupportoLocaleTranslations {
   };
 }
 
+export interface DevelopersNamedItem {
+  name: string;
+  description: string;
+}
+
+export interface DevelopersTranslations {
+  seo: SeoMetadata;
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  endpoints: {
+    title: string;
+    dashboard: string;
+    api: string;
+  };
+  mcp: {
+    title: string;
+    intro: string;
+    stepsTitle: string;
+    steps: string[];
+    toolsTitle: string;
+    tools: DevelopersNamedItem[];
+    safetyTitle: string;
+    safety: string;
+  };
+  webhooks: {
+    title: string;
+    intro: string;
+    eventsTitle: string;
+    events: DevelopersNamedItem[];
+    headersTitle: string;
+    headers: DevelopersNamedItem[];
+    verifyTitle: string;
+    verifyText: string;
+    retryTitle: string;
+    retryText: string;
+  };
+  api: {
+    title: string;
+    intro: string;
+    scopesTitle: string;
+    scopes: DevelopersNamedItem[];
+    rateTitle: string;
+    rateText: string;
+    openapiTitle: string;
+    openapiText: string;
+  };
+  examples: {
+    title: string;
+    phpWebhook: string;
+    tsWebhook: string;
+    phpApi: string;
+    tsApi: string;
+  };
+}
+
 export interface FaqTranslations {
   seo: SeoMetadata;
   eyebrow: string;
@@ -658,6 +715,7 @@ export interface SiteTranslations {
   scuoleSociale: ScuoleSocialeTranslations;
   supportoLocale: SupportoLocaleTranslations;
   faq: FaqTranslations;
+  developers: DevelopersTranslations;
   sponsor: SponsorTranslations;
   storia: StoriaTranslations;
   privacy: PrivacyTranslations;
