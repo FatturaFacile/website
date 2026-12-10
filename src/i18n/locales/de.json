@@ -521,7 +521,7 @@
     "coreMaintainerBadge": "Projektleitung",
     "joinCta": {
       "title": "Möchten Sie helfen?",
-      "description": "Wir suchen Entwickler (C#/.NET, Laravel, Angular), Buchhalter und Treuhänder, die die Steuerregeln prüfen, und Menschen, die übersetzen können.",
+      "description": "Wir suchen Entwickler (C#/.NET, PHP, Angular), Buchhalter und Treuhänder, die die Steuerregeln prüfen, und Menschen, die übersetzen können.",
       "githubBtn": "Auf GitHub mitmachen",
       "telegramBtn": "Schreiben Sie uns auf Telegram"
     },
@@ -1157,9 +1157,9 @@
           "action": "Issues auf GitHub ansehen"
         },
         {
-          "title": "Webentwickler (Laravel / Angular)",
+          "title": "Webentwickler (PHP / Angular)",
           "badge": "Webversion",
-          "desc": "Die Webversion für mehrere Nutzende entwickeln: Laravel-API (PHP), Angular, Docker und PostgreSQL.",
+          "desc": "Die Webversion für mehrere Nutzende entwickeln: REST-API in PHP, Angular, Docker und PostgreSQL.",
           "action": "Issues auf GitHub ansehen"
         },
         {
@@ -1218,7 +1218,7 @@
       "items": [
         {
           "title": "Code",
-          "desc": "Neue Funktionen und Korrekturen für API (Laravel), Web (Angular), Desktop (.NET) und Mobile (Flutter)."
+          "desc": "Neue Funktionen und Korrekturen für API (PHP), Web (Angular), Desktop (.NET) und Mobile (Flutter)."
         },
         {
           "title": "Tests und Fehlermeldungen",
