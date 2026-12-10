@@ -521,7 +521,7 @@
     "coreMaintainerBadge": "Project lead",
     "joinCta": {
       "title": "Want to help?",
-      "description": "We are looking for developers (C#/.NET, PHP, Angular), accountants and fiduciaries to check the tax rules, and people who can translate.",
+      "description": "We are looking for developers (C#/.NET, Angular), accountants and fiduciaries to check the tax rules, and people who can translate.",
       "githubBtn": "Get involved on GitHub",
       "telegramBtn": "Write to us on Telegram"
     },
@@ -1157,9 +1157,9 @@
           "action": "See the issues on GitHub"
         },
         {
-          "title": "Web developers (PHP / Angular)",
+          "title": "Web developers (.NET / Angular)",
           "badge": "Web version",
-          "desc": "Build the multi-user web version: PHP REST API, Angular, Docker and PostgreSQL.",
+          "desc": "Build the multi-user web version: .NET REST API, Angular, Docker and PostgreSQL.",
           "action": "See the issues on GitHub"
         },
         {
@@ -1218,7 +1218,7 @@
       "items": [
         {
           "title": "Code",
-          "desc": "New features and fixes for the API (PHP), web (Angular), desktop (.NET) and mobile (Flutter)."
+          "desc": "New features and fixes for the API (.NET), web (Angular), desktop (.NET) and mobile (Flutter)."
         },
         {
           "title": "Testing and bug reports",

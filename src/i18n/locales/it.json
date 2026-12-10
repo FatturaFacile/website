@@ -521,7 +521,7 @@
     "coreMaintainerBadge": "Responsabile del progetto",
     "joinCta": {
       "title": "Vuoi dare una mano?",
-      "description": "Cerchiamo programmatori (C#/.NET, PHP, Angular), commercialisti e fiduciarie che controllino le regole fiscali, e chi sa tradurre.",
+      "description": "Cerchiamo programmatori (C#/.NET, Angular), commercialisti e fiduciarie che controllino le regole fiscali, e chi sa tradurre.",
       "githubBtn": "Collabora su GitHub",
       "telegramBtn": "Scrivici su Telegram"
     },
@@ -1157,9 +1157,9 @@
           "action": "Guarda le issue su GitHub"
         },
         {
-          "title": "Programmatori web (PHP / Angular)",
+          "title": "Programmatori web (.NET / Angular)",
           "badge": "Versione web",
-          "desc": "Sviluppare la versione web per più utenti: API REST in PHP, Angular, Docker e PostgreSQL.",
+          "desc": "Sviluppare la versione web per più utenti: API REST in .NET, Angular, Docker e PostgreSQL.",
           "action": "Guarda le issue su GitHub"
         },
         {
@@ -1218,7 +1218,7 @@
       "items": [
         {
           "title": "Codice",
-          "desc": "Nuove funzioni e correzioni su API (PHP), web (Angular), desktop (.NET) e mobile (Flutter)."
+          "desc": "Nuove funzioni e correzioni su API (.NET), web (Angular), desktop (.NET) e mobile (Flutter)."
         },
         {
           "title": "Test e segnalazioni",
